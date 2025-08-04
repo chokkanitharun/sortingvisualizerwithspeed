@@ -1,0 +1,336 @@
+/*
+    *****************
+    DONE BY:-CHOKKANI THARUN
+    *****************
+*/
+* {
+  margin: 0px;
+  padding: 0px;
+  font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: large;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: all 0.3s ease-in-out;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(120deg, #1f1c2c, #928dab);
+  color: #ffffff;
+}
+
+/* Glowing Nav Bar */
+nav {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: white;
+  display: grid;
+  grid-template-columns: 30% 60%;
+  column-gap: 10%;
+  padding: 0% 5%;
+  box-shadow: 0 2px 12px rgba(0, 255, 255, 0.2);
+  animation: fadeInDown 1s ease-in-out;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+nav .array-inputs {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  place-content: center;
+  padding: 5% 0%;
+}
+
+nav .array-inputs #a_size,
+nav .array-inputs #a_speed {
+  padding: 5% 0%;
+}
+
+nav .array-inputs #a_generate {
+  background-color: transparent;
+  border: 2px solid #00ffd5;
+  border-radius: 8px;
+  color: #00ffd5;
+  padding: 8px 16px;
+  margin-top: 4%;
+}
+
+nav .array-inputs #a_generate:hover {
+  cursor: pointer;
+  background: #00ffd5;
+  color: black;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #00ffd5;
+}
+
+nav .header_right {
+  display: flex;
+  flex-direction: column;
+}
+
+nav .header_right .nav-heading {
+  display: inline-block;
+  font-size: 3rem;
+  padding: 3% 0%;
+  color: #00e0ff;
+  text-shadow: 0 0 20px rgba(0, 224, 255, 0.8);
+  animation: glowPulse 2s infinite ease-in-out;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    text-shadow: 0 0 20px #00e0ff, 0 0 40px #00e0ff;
+  }
+  50% {
+    text-shadow: 0 0 10px #00e0ff, 0 0 20px #00e0ff;
+  }
+}
+
+nav .header_right .algos {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  place-content: center;
+  padding: 2% 0%;
+  gap: 10px;
+}
+
+nav .header_right .algos button {
+  background: linear-gradient(45deg, #3a0ca3, #7209b7);
+  border: none;
+  color: white;
+  padding: 10px 12px;
+  font-size: large;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #5f0f40;
+  transition: transform 0.2s ease, box-shadow 0.3s;
+}
+
+nav .header_right .algos button:hover {
+  background: linear-gradient(45deg, #f72585, #7209b7);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #f72585;
+  cursor: pointer;
+}
+
+nav .header_right .algos .butt_locked {
+  background: #6c757d;
+  color: #fff;
+  cursor: not-allowed;
+}
+
+nav .header_right .algos .butt_selected {
+  background: linear-gradient(to right, #43e97b, #38f9d7);
+  color: #000;
+}
+
+nav .header_right .algos .butt_unselected:hover {
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  color: #fff;
+}
+
+/* Section and Container */
+section {
+  display: grid;
+  grid-template-columns: 20% 60% 20%;
+  background: linear-gradient(to right, #232526, #414345);
+  color: white;
+  padding-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+section .Complexity_Containers {
+  margin-top: 20%;
+  z-index: 2;
+}
+
+section .Complexity_Containers .Pair_Definitions {
+  margin-top: 20%;
+}
+
+section .Complexity_Containers .Pair_Definitions p {
+  display: inline;
+}
+
+section .Complexity_Containers .Pair_Definitions p.Sub_Heading {
+  font-size: medium;
+  text-transform: none;
+  color: #ffc8dd;
+}
+
+section #Info_Cont1,
+section #Info_Cont2 {
+  padding: 20% 10%;
+  z-index: 2;
+}
+
+section #Info_Cont1 h3,
+section #Info_Cont2 h3 {
+  text-decoration: underline;
+  color: #cdb4db;
+}
+
+section #array_container {
+  display: flex;
+  width: 100%;
+  height: 70vh;
+  background: linear-gradient(to top, #141e30, #243b55);
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+  animation: fadeInUp 1s ease-in-out;
+  z-index: 2;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.hide {
+  display: none;
+}
+
+/* Blob Styles */
+section .blob {
+  position: absolute;
+  width: 250px;
+  height: 300px;
+  background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+  border-radius: 50% 40% 30% 60% / 60% 30% 40% 50%;
+  filter: blur(8px) brightness(1.1);
+  opacity: 0.5;
+  animation: floatBlob 6s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(102, 166, 255, 0.4);
+  z-index: 1;
+}
+
+section .blob-left {
+  left: -80px;
+  top: 20%;
+}
+
+section .blob-right {
+  right: -80px;
+  top: 50%;
+}
+
+@keyframes floatBlob {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(3deg);
+  }
+}
+
+
+/* Your Original CSS is kept unchanged above this point */
+
+/* RESPONSIVENESS - MOBILE & TABLET */
+@media (max-width: 1024px) {
+  nav {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+    padding: 5% 5%;
+  }
+
+  nav .array-inputs {
+    grid-template-columns: 1fr;
+    padding: 4% 0%;
+    gap: 10px;
+  }
+
+  nav .header_right {
+    align-items: center;
+  }
+
+  nav .header_right .nav-heading {
+    font-size: 2.2rem;
+    text-align: center;
+  }
+
+  nav .header_right .algos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    justify-items: center;
+  }
+
+  nav .header_right .algos button {
+    font-size: medium;
+    padding: 8px;
+  }
+
+  section {
+    grid-template-columns: 1fr;
+    padding: 10% 5%;
+    text-align: center;
+  }
+
+  section #Info_Cont1,
+  section #Info_Cont2 {
+    padding: 10% 5%;
+  }
+
+  section #array_container {
+    flex-direction: column;
+    height: auto;
+    min-height: 50vh;
+  }
+
+  .blob {
+    display: none; /* Hide blobs on small screens for clarity */
+  }
+}
+
+@media (max-width: 480px) {
+  nav .header_right .nav-heading {
+    font-size: 1.8rem;
+  }
+
+  nav .header_right .algos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  nav .array-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  section #Info_Cont1 h3,
+  section #Info_Cont2 h3 {
+    font-size: 1.1rem;
+  }
+
+  nav .header_right .algos button {
+    font-size: 0.9rem;
+    padding: 6px;
+  }
+
+  input[type=range] {
+    height: 6px;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    height: 16px;
+    width: 16px;
+  }
+
+  input[type=range]::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+  }
+}
